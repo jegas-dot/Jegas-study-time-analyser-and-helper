@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ultimate Knowledge Weapon - Jegas Groups</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #fdf6e3; color: #333; line-height: 1.6; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+        h1, h2 { text-align: center; color: #2c3e50; }
+        input, textarea, select, button { margin: 10px 0; padding: 10px; width: 100%; box-sizing: border-box; font-size: 1rem; }
+        button { background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #2ecc71; }
+        .section { display: none; margin-top: 20px; }
+        .entry { background-color: #ecf0f1; padding: 15px; border-radius: 8px; margin-bottom: 15px; white-space: pre-line; }
+        .fun { color: #d35400; font-weight: bold; }
+        .motivation, .analysis, .ideas, .advice { display: none; margin-top: 20px; }
+        .finalBtn { background: #2980b9; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<h1>🚀 Welcome to the Ultimate Knowledge Weapon</h1>
+<div id="welcome" class="section" style="display:block;">
+    <p>Hello Friend! 👋<br>
+    This powerful knowledge tool is proudly presented by <strong>Jegas Groups Private Limited</strong>.<br>
+    Here, we will help you plan, learn, and succeed step by step.  
+    Click below to start your journey!</p>
+    <button onclick="showSection('intro')">Start My Journey</button>
+</div>
+
+<div id="intro" class="section">
+    <h2>Don't Panic, Buddy! 😎</h2>
+    <p>Dear user, I am here for you.  
+    By the next minute after visiting this page, you will feel more motivated and confident.  
+    We will take it slowly, step by step, and I promise — you will be empowered by knowledge.<br>
+    Click below to move forward and plan your study.</p>
+    <button onclick="showSection('inputPage')">Let's Go!</button>
+</div>
+
+<div id="inputPage" class="section">
+    <h2>Step 1: Choose Your Subject</h2>
+    <p>Friend – Please choose your subject from the list or type your own in the optional box:</p>
+    <select id="subjectChoice">
+        <option value="">Select a subject</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Biology</option>
+        <option>Computer Science</option>
+        <option>English</option>
+        <option>Tamil</option>
+        <option>History</option>
+        <option>Economics</option>
+        <option>Accounting</option>
+        <option>Programming</option>
+        <option>AI & Data Science</option>
+    </select>
+    <p>Optional: Type your subject:</p>
+    <input type="text" id="subjectInput" placeholder="Your subject name here">
+    <button onclick="step2()">Next →</button>
+</div>
+
+<div id="marksPage" class="section">
+    <h2>Step 2: Total Marks</h2>
+    <p>Buddy fam – Enter total marks for this subject (optional: leave blank to skip)</p>
+    <input type="number" id="marks" placeholder="Total marks">
+    <button onclick="step3()">Next →</button>
+</div>
+
+<div id="methodPage" class="section">
+    <h2>Step 3: Study Method</h2>
+    <p>Pal – How will you study this subject? (Optional: choose or type your method)</p>
+    <select id="methodChoice">
+        <option value="">Select study method</option>
+        <option>Read textbooks & take notes</option>
+        <option>Watch videos/tutorials</option>
+        <option>Practice questions & exercises</option>
+        <option>Group study / discussion</option>
+    </select>
+    <p>Optional: Type your own method:</p>
+    <input type="text" id="methodInput" placeholder="Your study method">
+    <button onclick="step4()">Next →</button>
+</div>
+
+<div id="fullMarksPage" class="section">
+    <h2>Step 4: Can you get full marks?</h2>
+    <p>Buddy-buddy – Choose the option that best matches your belief:</p>
+    <select id="fullMarks">
+        <option value="">Select</option>
+        <option>Yes</option>
+        <option>Maybe</option>
+        <option>No</option>
+    </select>
+    <button onclick="step5()">Next →</button>
+</div>
+
+<div id="ideaPage" class="section">
+    <h2>Step 5: Your Idea / Strategy</h2>
+    <p>Mate – What is your idea or plan to study this subject?</p>
+    <textarea id="idea" rows="3" placeholder="Type your idea here"></textarea>
+    <button onclick="step6()">Next →</button>
+</div>
+
+<div id="timePage" class="section">
+    <h2>Step 6: Time Left Until Exam</h2>
+    <p>Champ – Enter how many hours you have left until your exam (Optional: you can skip)</p>
+    <input type="number" id="timeLeft" placeholder="Hours remaining">
+    <button onclick="confirmPage()">Next →</button>
+</div>
+
+<div id="confirmPage" class="section">
+    <h2>Step 7: Confirm Your Information</h2>
+    <p>Buddy dear – I would love to answer you, but please confirm:  
+    Are all your inputs true and correct? This is serious work, not fun.  
+    If you choose No, you can retype your information.</p>
+    <button onclick="submitConfirmation(true)">Yes, all correct</button>
+    <button onclick="submitConfirmation(false)">No, I want to retype</button>
+</div>
+
+<div id="reviewPage" class="section">
+    <h2>Step 8: Subject Review</h2>
+    <p id="subjectReview"></p>
+    <button onclick="generateMotivation()">Next →</button>
+</div>
+
+<!-- Output Pages -->
+<div id="motivationPage" class="section motivation">
+    <h2>🔥 Motivation</h2>
+    <div id="motivationText" class="entry"></div>
+    <button onclick="showAnalysis()">Next →</button>
+</div>
+
+<div id="analysisPage" class="section analysis">
+    <h2>📊 Study Analysis</h2>
+    <div id="analysisText" class="entry"></div>
+    <button onclick="showIdeas()">Next →</button>
+</div>
+
+<div id="ideasPage" class="section ideas">
+    <h2>💡 Ideas & Tricks</h2>
+    <div id="ideasText" class="entry"></div>
+    <button onclick="showAdvice()">Next →</button>
+</div>
+
+<div id="advicePage" class="section advice">
+    <h2>📌 Advice</h2>
+    <div id="adviceText" class="entry"></div>
+    <button onclick="finalPage()">Next →</button>
+</div>
+
+<div id="finalPage" class="section">
+    <h2>🙏 Thank You!</h2>
+    <p>Buddy friend – This tool is proudly supported by <strong>Jegas Groups Private Limited</strong>.<br>
+    If you have any doubts, come back anytime — I will always be here to help you.  
+    Your recommendations are valuable to grow this page further!</p>
+</div>
+
+<script>
+let userData = {};
+
+function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.style.display='none');
+    document.getElementById(id).style.display='block';
+}
+
+// Step functions
+function step2(){
+    let selected = document.getElementById('subjectChoice').value;
+    let typed = document.getElementById('subjectInput').value.trim();
+    if(!selected && !typed){ alert("Please choose or type a subject"); return; }
+    userData.subject = typed || selected;
+    showSection('marksPage');
+}
+
+function step3(){
+    let marks = document.getElementById('marks').value;
+    userData.marks = marks || "Not Provided";
+    showSection('methodPage');
+}
+
+function step4(){
+    let selected = document.getElementById('methodChoice').value;
+    let typed = document.getElementById('methodInput').value.trim();
+    if(!selected && !typed){ alert("Please choose or type a method"); return; }
+    userData.method = typed || selected;
+    showSection('fullMarksPage');
+}
+
+function step5(){
+    let full = document.getElementById('fullMarks').value;
+    if(!full){ alert("Please select an option"); return; }
+    userData.fullMarks = full;
+    showSection('ideaPage');
+}
+
+function step6(){
+    let idea = document.getElementById('idea').value.trim();
+    userData.idea = idea || "No idea provided";
+    showSection('timePage');
+}
+
+function confirmPage(){
+    let timeLeft = document.getElementById('timeLeft').value;
+    userData.timeLeft = timeLeft || "Not Provided";
+    showSection('confirmPage');
+}
+
+function submitConfirmation(confirmed){
+    if(confirmed){
+        // proceed
+        showSection('reviewPage');
+        reviewSubject();
+    } else {
+        // go back to input page
+        showSection('inputPage');
+    }
+}
+
+function reviewSubject(){
+    let subjects = ["Mathematics","Physics","Chemistry","Biology","Computer Science","English","Tamil","History","Economics","Accounting","Programming","AI & Data Science"];
+    let msg = "";
+    if(subjects.includes(userData.subject)){
+        msg = `Buddy – Great! The subject "${userData.subject}" is recognized.  
+        We will provide you with detailed information, analysis, and study guidance based on verified academic sources.  
+        You are ready to empower yourself.`;
+    } else {
+        msg = `Pal – Sorry dear, the subject "${userData.subject}" is not available in our trusted sources.  
+        Please check the subject spelling or choose a known subject.`;
+    }
+    document.getElementById('subjectReview').innerText = msg;
+}
+
+function generateMotivation(){
+    showSection('motivationPage');
+    document.getElementById('motivationText').innerText = 
+`🔥 Motivation – Buddy dear:
+1. Friend, you have taken a courageous step by planning your study.
+2. Champ, every hour you invest in learning brings you closer to success.
+3. Pal, challenges are your allies; embrace them.
+4. Mate, consistency is better than intensity; small steps win the race.
+5. Buddy-buddy, believe in your methods and ideas.
+6. Buddy fam, focus on growth, not perfection.
+7. Buddy friend, remember, learning is a lifelong adventure.`;
+}
+
+function showAnalysis(){
+    showSection('analysisPage');
+    document.getElementById('analysisText').innerText = 
+`📊 Study Analysis – Buddy:
+1. Subject: ${userData.subject}
+2. Total Marks: ${userData.marks}
+3. Study Method: ${userData.method}
+4. Full Marks Expectation: ${userData.fullMarks}
+5. Study Idea: ${userData.idea}
+6. Time Left: ${userData.timeLeft}
+7. Strengths: Clear planning, good mindset
+8. Weaknesses: Distractions may occur
+9. Focus Areas: Weak topics and doubts
+10. Suggested Approach: Mix reading, practice, and revision
+11. Prioritize high-weight chapters
+12. Use short breaks effectively
+13. Revise tricky topics daily
+14. Track your progress
+15. Combine fun with study
+16. Stay hydrated
+17. Maintain proper sleep
+18. Use flashcards or mind maps
+19. Practice previous questions
+20. Self-evaluate regularly`;
+}
+
+function showIdeas(){
+    showSection('ideasPage');
+    document.getElementById('ideasText').innerText = 
+`💡 Ideas & Tricks – Buddy friend:
+1. Color-code notes for memory
+2. Summarize each chapter in bullets
+3. Teach someone what you learn
+4. Make flashcards for formulas
+5. Break study sessions into chunks
+6. Record and listen to notes
+7. Pomodoro timer for focus
+8. Use diagrams & charts
+9. Short quizzes daily
+10. Group discussions for tough topics
+11. Focus on weak areas
+12. Visualize concepts
+13. Mix reading & writing
+14. Combine videos with practice
+15. Solve previous exam questions
+16. Revise before sleep
+17. Healthy diet & hydration
+18. Stretch & relax
+19. Set mini-goals
+20. Reward yourself after milestones`;
+}
+
+function showAdvice(){
+    showSection('advicePage');
+    document.getElementById('adviceText').innerText = 
+`📌 Advice – Buddy:
+1. Start early, avoid procrastination
+2. Follow your study plan consistently
+3. Review mistakes as learning points
+4. Stay motivated and positive
+5. Balance study with rest
+6. Stay curious, ask questions
+7. Practice daily rather than cramming
+8. Keep doubts noted separately
+9. Reflect on progress weekly
+10. Believe in yourself and your abilities`;
+}
+
+function finalPage(){
+    showSection('finalPage');
+}
+</script>
+
+</body>
+</html>
